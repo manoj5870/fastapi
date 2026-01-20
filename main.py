@@ -21,7 +21,7 @@ Base.metadata.drop_all(bind=engine)
 Base.metadata.create_all(bind=engine)
 
 
-@app.get("/")
+@app.get("/users")
 def root():
     return {"message": "API is running"}
  
@@ -165,5 +165,6 @@ def delete_user(user_id: int, db: Session = Depends(get_db)):
 
     db.delete(user)
     db.commit()
+
 
     return {"message": "User deleted successfully"}
